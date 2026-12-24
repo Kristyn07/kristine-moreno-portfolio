@@ -1,0 +1,114 @@
+<section id="home" class="hero">
+
+    <!-- Left Panel — Introduction -->
+    <div class="hero-content">
+        <div class="hero-availability-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for Work</span>
+        </div>
+
+        <h1 class="hero-name">
+            Hi, I'm Kristine.
+        </h1>
+
+        <p class="hero-description">
+            Software engineer with experience in enterprise applications, Python, and ERP systems.
+            Passionate about building practical solutions through code.
+        </p>
+
+        <div class="hero-role">
+            <span class="role-comment">//</span>
+            <span class="role-label">Software Engineer</span>
+            <span class="role-label">System Analyst</span>
+        </div>
+
+        <div class="hero-actions">
+            <a href="#projects" class="btn-primary">
+                View My Work
+                <i class="bi bi-arrow-down"></i>
+            </a>
+            <button type="button" id="hero-chatbot-open" class="btn-outline" aria-controls="chatbot-panel">
+                <i class="bi bi-robot" aria-hidden="true"></i>
+                Ask TYN
+            </button>
+        </div>
+
+        <div class="hero-socials">
+            <a href="https://github.com/Kristyn07" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i class="bi bi-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/kristine-verna-moreno/" target="_blank" rel="noopener noreferrer"
+                aria-label="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="mailto:tyn.contact.dev@gmail.com" aria-label="Email">
+                <i class="bi bi-envelope"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Right Panel — Code Editor -->
+    <div class="hero-codespace">
+        <div class="ide">
+            <div class="ide-header">
+                <i class="bi bi-code-slash"></i>
+                <span>TYN Workspace</span>
+            </div>
+
+            <div class="ide-body">
+                <aside class="ide-sidebar">
+                    <i class="bi bi-files"></i>
+                    <i class="bi bi-search"></i>
+                    <i class="bi bi-diagram-3"></i>
+                    <i class="bi bi-bug"></i>
+                    <i class="bi bi-gear"></i>
+                </aside>
+
+                <div class="ide-workspace">
+                    <div class="ide-tabs">
+                        <div class="ide-tab-list">
+                            <button type="button" class="ide-tab active" data-file="introduce.py" aria-pressed="true">
+                                <i class="bi bi-file-earmark-code"></i>
+                                <span>introduce.py</span>
+                            </button>
+                            <button type="button" class="ide-tab" data-file="mindset.py" aria-pressed="false">
+                                <i class="bi bi-file-earmark-code"></i>
+                                <span>mindset.py</span>
+                            </button>
+                            <button type="button" class="ide-tab" data-file="journey.py" aria-pressed="false">
+                                <i class="bi bi-file-earmark-code"></i>
+                                <span>journey.py</span>
+                            </button>
+                        </div>
+                        <div class="ide-run-wrapper">
+                            <button id="run-code" class="ide-run" disabled>
+                                <i class="bi bi-play-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Code Editor -->
+                    <div class="ide-editor" tabindex="0">
+                        <div id="line-numbers" class="line-numbers" aria-hidden="true"></div>
+                        <pre class="ide-code"><code id="typing-code"></code><span class="typing-cursor"></span></pre>
+                    </div>
+
+                    <!-- Terminal -->
+                    <div class="ide-terminal" tabindex="0">
+                        <div class="terminal-header">
+                            TERMINAL
+                        </div>
+                        <div id="terminal-output" class="terminal-output" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ide-statusbar">
+                <span>
+                    <i class="bi bi-git"></i> main
+                </span>
+                <span>UTF-8 | Python</span>
+            </div>
+        </div>
+    </div>
+</section>

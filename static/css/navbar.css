@@ -1,0 +1,117 @@
+/* ========================================
+   Navigation Header
+   ======================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: var(--nav-height);
+    padding: 12px 5%;
+    background-color: var(--color-background);
+}
+
+
+/* ========================================
+   Navigation Logo
+   ======================================== */
+.nav-logo {
+    font-size: 24px;
+    font-weight: var(--font-weight-bold);
+}
+
+
+/* ========================================
+   Navigation Links
+   ======================================== */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links a {
+    color: var(--color-text);
+    font-size: 13px;
+}
+
+.nav-links a:hover {
+    color: var(--color-primary);
+}
+
+
+/* ========================================
+   Navigation Actions
+   ======================================== */
+.nav-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+}
+
+.theme-toggle, .nav-toggle {
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.nav-contact {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    padding: 10px 18px;
+    border-radius: 8px;
+}
+
+.nav-toggle {
+    display: none;
+    font-size: 24px;
+}
+
+
+/* ========================================
+   Responsive Navigation
+   ======================================== */
+@media (max-width: 768px) {
+
+    .navbar {
+        grid-template-columns: 1fr auto;
+        position: relative;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 24px;
+        padding: 24px;
+        background-color: var(--color-background);
+        border-bottom: 1px solid var(--color-surface);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+}

@@ -1,0 +1,76 @@
+{
+    "name": "Kristine Verna Moreno",
+    "brand": "TYN",
+    "professional_title": "Software Engineer",
+    "availability": "Open to work",
+    "career_focus": [
+        "Software Engineering",
+        "Enterprise Application Development",
+        "System Analysis"
+    ],
+    "summary": "System Developer with over one year of experience developing and customizing enterprise applications. Experienced in Python, Odoo ERP, system implementation, and application troubleshooting. Committed to continuous learning, professional development, and building practical software solutions.",
+    "education": {
+        "institution": "STI College Novaliches",
+        "degree": "Bachelor of Science in Computer Science",
+        "graduation_year": 2023,
+        "gpa": 1.31,
+        "achievements": [
+            "Cum Laude",
+            "Best Thesis",
+            "Most Outstanding Project Manager"
+        ]
+    },
+    "experience": [
+        {
+            "position": "System Developer",
+            "company": "H. De Jesus and Company",
+            "client": "Unilab Inc.",
+            "period": "April 2025 – July 2026",
+            "summary": "Developed and customized enterprise applications and financial planning models to support business operations.",
+            "technologies": [
+                "Python",
+                "JavaScript",
+                "XML",
+                "Odoo ERP",
+                "PostgreSQL",
+                "Anaplan"
+            ]
+        },
+        {
+            "position": "Data Analyst (Trust and Safety)",
+            "company": "Accenture",
+            "period": "November 2024 – March 2025",
+            "summary": "Analyzed operational data and took appropriate actions based on findings to support accuracy, quality, and operational efficiency."
+        }
+    ],
+    "foundational_knowledge": {
+        "level": "Working knowledge",
+        "topics": [
+            "Software Development Life Cycle (SDLC)",
+            "Agile Methodology",
+            "Scrum Framework"
+        ]
+    },
+    "professional_traits": [
+        "Coachable",
+        "Adaptable",
+        "Attention to detail",
+        "Analytical thinking",
+        "Problem-solving",
+        "Time management",
+        "Continuous learning and upskilling"
+    ],
+    "personal_traits": [
+        "Ambivert",
+        "Values simplicity"
+    ],
+    "opportunities": [
+        "Software Engineering Opportunities",
+        "Professional Collaborations",
+        "Professional Networking"
+    ],
+    "contact": {
+        "preferred_method": "Portfolio Contact Form",
+        "section": "contact"
+    }
+}

@@ -1,0 +1,29 @@
+Hello, {{ name }}!
+
+Thank you for reaching out. I've received your message
+and appreciate your interest in connecting with me.
+
+Here is a copy of your submission for your reference.
+
+----------------------------------------
+Contact Form Submission
+----------------------------------------
+
+Name: {{ name }}
+Email: {{ email }}
+Subject: {{ subject }}
+
+Message:
+{{ message }}
+
+----------------------------------------
+
+I'll get back to you as soon as possible.
+
+Best regards,
+Kristine Verna Moreno
+Software Engineer
+
+This is an automated acknowledgment generated through
+my portfolio website. If you did not submit this inquiry,
+please disregard this email.

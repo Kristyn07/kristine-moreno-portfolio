@@ -1,0 +1,170 @@
+[
+    {
+        "title": "Programming Languages",
+        "icon": "bi-code-slash",
+        "skills": [
+            {
+                "name": "Python",
+                "image": "python.svg",
+                "experience": "Professional Experience",
+                "description": "Developed and customized enterprise applications using Python within the Odoo ERP framework."
+            },
+            {
+                "name": "JavaScript",
+                "image": "javascript.svg",
+                "experience": "Professional and Project Experience",
+                "description": "Used JavaScript to customize Odoo ERP interfaces, enhance application functionality, and develop interactive web applications."
+            },
+            {
+                "name": "C#",
+                "image": "csharp.svg",
+                "experience": "Academic Experience",
+                "description": "Used C# for game development in Unity, implementing gameplay mechanics, interactive features, and game logic."
+            }
+        ]
+    },
+    {
+        "title": "Enterprise Systems",
+        "icon": "bi-diagram-3",
+        "skills": [
+            {
+                "name": "Odoo ERP",
+                "image": "odoo.svg",
+                "experience": "Professional Experience",
+                "description": "Developed and customized enterprise modules to support business requirements and operations."
+            },
+            {
+                "name": "Anaplan",
+                "image": "anaplan.svg",
+                "experience": "Professional Experience",
+                "description": "Implemented and configured financial planning models to support business operations."
+            }
+        ]
+    },
+    {
+        "title": "Databases",
+        "icon": "bi-database",
+        "skills": [
+            {
+                "name": "SQL",
+                "image": null,
+                "experience": "Academic and Professional Experience",
+                "description": "Used SQL to retrieve, manage, and analyze relational data."
+            },
+            {
+                "name": "PostgreSQL",
+                "image": "postgresql.svg",
+                "experience": "Professional Experience",
+                "description": "Used PostgreSQL to query and retrieve data from Odoo ERP databases."
+            },
+            {
+                "name": "SQLite",
+                "image": "sqlite.svg",
+                "experience": "CS50 Coursework",
+                "description": "Used SQLite in CS50 to practice SQL queries, manage relational data, and develop database-driven applications."
+            }
+        ]
+    },
+    {
+        "title": "Web Development",
+        "icon": "bi-window",
+        "skills": [
+            {
+                "name": "HTML",
+                "image": "html.svg",
+                "experience": "Project Experience",
+                "description": "Created structured and semantic web pages for personal and academic projects."
+            },
+            {
+                "name": "CSS",
+                "image": "css.svg",
+                "experience": "Project Experience",
+                "description": "Designed responsive layouts, reusable components, animations, and light and dark themes."
+            },
+            {
+                "name": "XML",
+                "image": "xml.svg",
+                "experience": "Professional Experience",
+                "description": "Customized views and user interfaces within the Odoo ERP framework."
+            },
+            {
+                "name": "Flask",
+                "image": "flask.svg",
+                "experience": "Project and Learning Experience",
+                "description": "Building Python-based web applications using Flask through CS50 and personal projects."
+            },
+            {
+                "name": "Jinja",
+                "image": "jinja.svg",
+                "experience": "Project and Learning Experience",
+                "description": "Implemented reusable templates, macros, and dynamic HTML rendering."
+            },
+            {
+                "name": "Bootstrap",
+                "image": "bootstrap.svg",
+                "experience": "Project Experience",
+                "description": "Used responsive components and utility classes to develop web interfaces."
+            }
+        ]
+    },
+    {
+        "title": "Development Tools",
+        "icon": "bi-tools",
+        "skills": [
+            {
+                "name": "GitHub",
+                "image": "github.svg",
+                "experience": "Professional and Project Experience",
+                "description": "Used GitHub to manage source code repositories, track changes, and collaborate on professional, personal, and academic projects."
+            },
+            {
+                "name": "VS Code",
+                "image": "vscode.svg",
+                "experience": "Professional and Project Experience",
+                "description": "Used Visual Studio Code as my primary development environment for writing, debugging, and maintaining code across professional and personal projects."
+            },
+            {
+                "name": "Visual Studio",
+                "image": "visualstudio.svg",
+                "experience": "Academic Experience",
+                "description": "Used Visual Studio for C# application development during my Computer Science studies."
+            }
+        ]
+    },
+    {
+        "title": "Software Engineering",
+        "icon": "bi-gear",
+        "skills": [
+            {
+                "name": "Object-Oriented Programming",
+                "image": null,
+                "experience": "Academic and Practical Experience",
+                "description": "Applied object-oriented principles to develop structured, reusable, and maintainable code."
+            },
+            {
+                "name": "System Analysis",
+                "image": null,
+                "experience": "Professional Experience",
+                "description": "Analyzed business requirements and translated them into functional system enhancements."
+            },
+            {
+                "name": "Software Testing",
+                "image": null,
+                "experience": "Professional Experience",
+                "description": "Validated application functionality and identified issues to support system reliability."
+            },
+            {
+                "name": "Debugging",
+                "image": null,
+                "experience": "Professional and Project Experience",
+                "description": "Identified, investigated, and resolved technical issues during application development."
+            },
+            {
+                "name": "Agile",
+                "image": null,
+                "experience": "Software Engineering Knowledge",
+                "description": "Approach development through iterative problem-solving, feedback, testing, and continuous improvement."
+            }
+        ]
+    }
+]

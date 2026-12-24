@@ -1,0 +1,106 @@
+<!-- ========================================
+     Chatbot — Launcher
+     ======================================== -->
+<button type="button" id="chatbot-toggle" class="chatbot-toggle" aria-label="Open AI portfolio assistant"
+    aria-controls="chatbot-panel" aria-expanded="false">
+    <i class="bi bi-robot" aria-hidden="true"></i>
+    <span>Ask TYN</span>
+</button>
+
+
+<!-- ========================================
+     Chatbot — Conversation Panel
+     ======================================== -->
+<aside id="chatbot-panel" class="chatbot-panel" aria-labelledby="chatbot-title" hidden>
+    <!-- Header -->
+    <header class="chatbot-header">
+        <div class="chatbot-identity">
+            <div class="chatbot-avatar" aria-hidden="true">
+                <i class="bi bi-robot"></i>
+            </div>
+            <div>
+                <h2 id="chatbot-title">Ask TYN</h2>
+                <p>AI Portfolio Assistant</p>
+            </div>
+        </div>
+        <div class="chatbot-actions">
+            <button type="button" id="chatbot-reset" class="chatbot-action" aria-label="Start a new conversation"
+                aria-controls="chatbot-messages" title="New conversation">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="chatbot-close" class="chatbot-action" aria-label="Minimize chatbot"
+                aria-controls="chatbot-panel" title="Minimize">
+                <i class="bi bi-dash-lg" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+
+    <!-- ========================================
+         Chatbot — Conversation & Suggestions
+         ======================================== -->
+    <div id="chatbot-messages" class="chatbot-messages" role="log" aria-label="Conversation" aria-live="polite"
+        aria-relevant="additions text">
+        <div id="chatbot-welcome" class="chatbot-welcome">
+            <div class="chatbot-message chatbot-assistant" role="group" aria-label="TYN">
+                <p>
+                    Hi! I'm TYN, Kristine's AI portfolio assistant.
+                    What would you like to know about her?
+                </p>
+            </div>
+            <div class="chatbot-suggestions" role="group" aria-label="Suggested questions">
+
+                {% for question in [
+                "Tell me about Kristine.",
+                "What technologies does she use?",
+                "Tell me about her projects.",
+                "How can I contact her?"
+                ] %}
+
+                <button type="button" class="chatbot-suggestion" data-chat-question="{{ question }}" disabled>
+                    {{ question }}
+                </button>
+
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================
+         Chatbot — Verification & Message Input
+         ======================================== -->
+    <footer class="chatbot-footer">
+
+        <!-- Status -->
+        <p id="chatbot-status" class="chatbot-status" role="status" aria-atomic="true"></p>
+
+        <p id="chatbot-cooldown" class="chatbot-cooldown" aria-live="off" hidden></p>
+        
+        <!-- Security Verification -->
+        <div id="chatbot-verification" class="chatbot-verification" role="group"
+            aria-labelledby="chatbot-verification-label" hidden>
+            <div id="chatbot-turnstile" class="chatbot-turnstile" data-sitekey="{{ config.TURNSTILE_SITE_KEY }}"
+                data-verify-url="{{ url_for('chat_verify') }}"></div>
+            <button type="button" id="chatbot-verify-retry" class="chatbot-suggestion" hidden>
+                Retry verification
+            </button>
+        </div>
+
+        <!-- Message Form -->
+        <form id="chatbot-form" class="chatbot-form" action="{{ url_for('chat') }}" method="post">
+            <textarea id="chatbot-input" name="message" placeholder="Waiting for security verification..."
+                aria-label="Your message" aria-describedby="chatbot-disclaimer" rows="1" maxlength="1000"
+                autocomplete="off" enterkeyhint="send" disabled required></textarea>
+            <button type="submit" id="chatbot-submit" class="chatbot-submit" aria-label="Send message" disabled>
+                <i class="bi bi-send" aria-hidden="true"></i>
+            </button>
+        </form>
+
+        <!-- AI Disclaimer -->
+        <p id="chatbot-disclaimer" class="chatbot-disclaimer">
+            AI responses may be inaccurate. Messages are processed
+            externally. Avoid sharing sensitive information.
+        </p>
+    </footer>
+</aside>

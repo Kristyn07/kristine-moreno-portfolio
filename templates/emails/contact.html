@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contact Form Acknowledgment</title>
+        <style>
+            @media only screen and (max-width: 600px) {
+                .email-wrapper {
+                    padding: 8px !important;
+                }
+                .email-header, .email-content, .email-footer {
+                    padding: 16px !important;
+                }
+                .submission-box {
+                    padding: 12px !important;
+                }
+            }
+        </style>
+    </head>
+
+    <body style=" margin: 0; padding: 0; background-color: #f5f2fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;color: #252238;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout: fixed;">
+            <tr>
+                <td align="center" class="email-wrapper" style="padding: 24px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="
+                            max-width: 600px;
+                            table-layout: fixed;
+                            background-color: #ffffff;
+                            border-radius: 12px;
+                            font-family: Arial, sans-serif;
+                            font-size: 14px;
+                            line-height: 1.8;
+                            color: #252238;
+                            text-align: left;
+                        ">
+
+                        <!-- ========================================
+                            Email — Header
+                            ======================================== -->
+                        <tr>
+                            <td class="email-header" style=" padding: 24px 28px; border-bottom: 1px solid #ddd4eb; ">
+                                <h1 style=" margin: 0; color: #7353a6; font-family: monospace; font-size: 24px; ">
+                                    &lt;TYN&gt;
+                                </h1>
+                            </td>
+                        </tr>
+
+
+                        <!-- ========================================
+                            Email — Content
+                            ======================================== -->
+                        <tr>
+                            <td class="email-content" style=" padding: 24px; word-wrap: break-word; overflow-wrap: anywhere; ">
+                                <p style="margin: 0 0 16px;">
+                                    <strong>Hello, {{ name }}!</strong>
+                                </p>
+                                <p style="margin: 0 0 16px;">
+                                    Thank you for reaching out.
+                                    I've received your message and
+                                    appreciate your interest in connecting with me.
+                                </p>
+                                <p style="margin: 0 0 20px;">
+                                    Here is a copy of your submission
+                                    for your reference.
+                                </p>
+
+                                <!-- Submitted Form -->
+                                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout: fixed;">
+                                    <tr>
+                                        <td class="submission-box" style=" padding: 16px; background-color: #f5f2fa; border: 1px solid #ddd4eb; border-radius: 8px;word-wrap: break-word; overflow-wrap: anywhere; ">
+                                            <h2 style="margin: 0 0 16px; color: #7353a6; font-size: 16px; line-height: 1.5;">
+                                                Contact Form Submission
+                                            </h2>
+
+                                            {% for label, value in [('Name', name),('Email', email),('Subject', subject)] %}
+                                                <p style=" margin: 0 0 12px; word-wrap: break-word; overflow-wrap: anywhere; ">
+                                                    <strong>{{ label }}</strong><br>
+                                                    {{ value }}
+                                                </p>
+                                            {% endfor %}
+
+                                            <hr style=" margin: 12px 0; border: none; border-top: 1px solid #ddd4eb; ">
+                                            <p style="margin: 0 0 4px;">
+                                                <strong>Message</strong>
+                                            </p>
+
+                                            <div style=" line-height: 1.7; word-wrap: break-word; overflow-wrap: anywhere;">
+                                                {% for line in message.splitlines() %}
+                                                    {{ line }}
+                                                    {% if not loop.last %}<br>{% endif %}
+                                                {% endfor %}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+
+
+                                <!-- Signature -->
+                                <p style="margin: 20px 0 16px;">
+                                    I'll get back to you as soon as possible.
+                                </p>
+                                <p style="margin: 0;">
+                                    Best regards,<br>
+                                    <strong>Kristine Verna Moreno</strong><br>
+                                </p>
+                            </td>
+                        </tr>
+
+
+                        <!-- ========================================
+                            Email — Disclaimer
+                            ======================================== -->
+                        <tr>
+                            <td class="email-footer" style=" padding: 20px 24px; background-color: #f8f7fc; border-top: 1px solid #ddd4eb; border-radius: 0 0 12px 12px; font-size: 11px; line-height: 1.7;color: #666666; ">
+                                This is an automated acknowledgment
+                                generated through my portfolio website.
+                                If you did not submit this inquiry,
+                                please disregard this email.
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>

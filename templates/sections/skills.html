@@ -1,0 +1,86 @@
+<!-- ========================================
+     Skill Badge Macro
+     ======================================== -->
+{% macro skill(name, image=None, experience="", description="") %}
+    <button
+        type="button"
+        class="skill-badge"
+        data-name="{{ name }}"
+        data-experience="{{ experience }}"
+        data-description="{{ description }}"
+        aria-expanded="false"
+        aria-controls="skill-details"
+    >
+        {% if image %}
+            <img
+                src="{{ url_for('static', filename='images/skills/' ~ image) }}"
+                alt=""
+                class="skill-icon"
+                loading="lazy"
+            >
+        {% endif %}
+        <span>{{ name }}</span>
+    </button>
+{% endmacro %}
+
+
+<!-- ========================================
+     Skill Card Macro
+     ======================================== -->
+{% macro skill_card(title, icon) %}
+    <article class="skill-card">
+        <div class="skill-header">
+            <i class="bi {{ icon }}"></i>
+            <h3>{{ title }}</h3>
+        </div>
+        <div class="skill-technologies">
+            {{ caller() }}
+        </div>
+    </article>
+{% endmacro %}
+
+
+<!-- ========================================
+     Technical Skills Section
+     ======================================== -->
+<section id="skills" class="skills">
+    <div class="section-header">
+        <p class="section-label">// MY TOOLKIT</p>
+        <h2 class="section-title">Technical Skills.</h2>
+        <p class="section-description">
+            Technologies, tools, and practices I use to build software solutions.
+        </p>
+    </div>
+
+    <!-- Dynamic Skill Categories -->
+    <div class="skills-grid">
+        {% for category in skills %}
+            {% call skill_card(category.title, category.icon) %}
+                {% for item in category.skills %}
+                    {{ skill(
+                        item.name,
+                        item.image,
+                        item.experience,
+                        item.description
+                    ) }}
+                {% endfor %}
+            {% endcall %}
+        {% endfor %}
+    </div>
+
+
+    <!-- ========================================
+         Shared Skill Popover
+         ======================================== -->
+    <aside id="skill-details" class="skill-details" aria-labelledby="skill-detail-name" hidden >
+        <div class="skill-detail-header">
+            <h3 id="skill-detail-name" class="skill-detail-name"> </h3>
+            <button type="button" class="skill-detail-close" aria-label="Close skill details">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <span class="skill-detail-experience"></span>
+        <p class="skill-detail-description"></p>
+    </aside>
+
+</section>

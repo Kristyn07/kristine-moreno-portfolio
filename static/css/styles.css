@@ -1,0 +1,13 @@
+@import url("./fonts.css");
+@import url("./theme.css");
+@import url("./global.css");
+@import url("./navbar.css");
+@import url("./footer.css");
+@import url("./chatbot.css");
+
+/* Sections */
+@import url("./sections/home.css");
+@import url("./sections/experience.css");
+@import url("./sections/skills.css");
+@import url("./sections/projects.css");
+@import url("./sections/contact.css");

@@ -1,0 +1,42 @@
+/* ========================================
+   Light Theme — Lavender Mist
+   ======================================== */
+:root {
+    color-scheme: light;
+    --color-background: #F8F7FC;
+    --color-surface: #E9E3F5;
+    --color-secondary: #A78BCA;
+    --color-primary: #7353A6;
+    --color-text: #252238;
+    --color-on-primary: #FFFFFF;
+}
+
+
+/* ========================================
+   Dark Theme — System Preference
+   ======================================== */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+        --color-background: #101019;
+        --color-surface: #202030;
+        --color-secondary: #DDD6FE;
+        --color-primary: #A78BFA;
+        --color-text: #F8FAFC;
+        --color-on-primary: #101019;
+    }
+}
+
+
+/* ========================================
+   Dark Theme — Manual Override
+   ======================================== */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-background: #101019;
+    --color-surface: #202030;
+    --color-secondary: #DDD6FE;
+    --color-primary: #A78BFA;
+    --color-text: #F8FAFC;
+    --color-on-primary: #101019;
+}

@@ -1,0 +1,230 @@
+<!-- ========================================
+     Project Macros
+     ======================================== -->
+{% macro project_category(project) %}
+    <span class="project-category">{{ project.category }}</span>
+    <span class="project-year">{{ project.year }}</span>
+{% endmacro %}
+
+
+{% macro technologies(items) %}
+    {% if items %}
+    <div class="project-technologies">
+
+        {% for item in items %}
+        <span>{{ item }}</span>
+        {% endfor %}
+
+    </div>
+    {% endif %}
+{% endmacro %}
+
+
+{% macro project_metadata(project) %}
+    {% if project.achievement or project.project_team %}
+    <div class="project-metadata">
+
+        {% if project.achievement %}
+        <span class="project-achievement">
+            <i class="bi bi-trophy" aria-hidden="true"></i>
+            {{ project.achievement }}
+        </span>
+        {% endif %}
+
+        {% if project.project_team %}
+        <span class="project-team">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            {{ project.project_team }}
+        </span>
+        {% endif %}
+
+    </div>
+    {% endif %}
+{% endmacro %}
+
+
+{% macro gallery(project) %}
+    <div class="project-gallery" data-gallery>
+
+        {% for image in project.images %}
+        <img class="project-slide" src="{{ url_for('static', filename='images/' ~ image.src) }}" alt="{{ image.alt }}"
+            loading="lazy" decoding="async" {% if not loop.first %}hidden{% endif %}>
+        {% else %}
+        <div class="project-placeholder" aria-hidden="true">
+            <i class="bi bi-image"></i>
+        </div>
+        {% endfor %}
+
+        {% if project.images | length > 1 %}
+        <button type="button" class="gallery-button gallery-prev" aria-label="Previous image">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="gallery-button gallery-next" aria-label="Next image">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+        {% endif %}
+
+    </div>
+{% endmacro %}
+
+{% macro project_details(project) %}
+    <dialog id="project-{{ project.id }}" class="project-dialog" aria-labelledby="title-{{ project.id }}">
+        <div class="project-dialog-header">
+            <div>
+                {{ project_category(project) }}
+                <h2 id="title-{{ project.id }}">{{ project.title }}</h2>
+            </div>
+            <form method="dialog">
+                <button type="submit" class="project-close" aria-label="Close project details">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+        <div class="project-dialog-content">
+            {{ project_metadata(project) }}
+            <p>{{ project.overview }}</p>
+
+            {% if project.images and not project.featured and not project.confidential %}
+            {{ gallery(project) }}
+            {% endif %}
+
+            {% if project.contributions %}
+            <h3>My Contributions</h3>
+            <ul class="project-contributions">
+                {% for contribution in project.contributions %}
+                <li>{{ contribution }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if project.technologies %}
+            <h3>Technologies Used</h3>
+            {{ technologies(project.technologies) }}
+            {% endif %}
+
+            {% if project.confidential %}
+            <div class="project-confidential">
+                <i class="bi bi-lock" aria-hidden="true"></i>
+                <p>
+                    Project details and internal materials
+                    are confidential and not publicly available.
+                </p>
+            </div>
+            {% endif %}
+
+            {% if project.links %}
+            <div class="project-links">
+
+                {% for link in project.links %}
+                <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+                    {{ link.label }}
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+                {% endfor %}
+
+            </div>
+            {% endif %}
+
+        </div>
+    </dialog>
+{% endmacro %}
+
+
+<!-- ========================================
+     Projects Section
+     ======================================== -->
+<section id="projects" class="projects">
+    <div class="section-header">
+        <p class="section-label">// MY WORK</p>
+        <h2 class="section-title">Selected Work &amp; Projects.</h2>
+        <p class="section-description">
+            A collection of professional implementations
+            and academic projects.
+        </p>
+    </div>
+
+    <!-- Featured Projects -->
+    {% for project in projects if project.featured %}
+    <article class="featured-project">
+
+        {% if not project.confidential %}
+        {{ gallery(project) }}
+        {% else %}
+        <div class="project-gallery">
+            <div class="project-placeholder" aria-hidden="true">
+                <i class="bi bi-lock"></i>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="featured-project-content">
+            {{ project_category(project) }}
+            <h3 class="featured-project-title">{{ project.title }}</h3>
+            <p class="project-type">{{ project.type }}</p>
+            {{ project_metadata(project) }}
+            <p class="project-description">{{ project.description }}</p>
+            {{ technologies(project.technologies) }}
+            <button type="button" class="project-view-button" data-project-target="project-{{ project.id }}"
+                aria-haspopup="dialog" aria-controls="project-{{ project.id }}">
+                Explore Project
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </button>
+        </div>
+    </article>
+    {% endfor %}
+
+    <!-- Other Projects -->
+    {% set other_projects = projects | rejectattr('featured') | list %}
+
+    {% if other_projects %}
+    <div class="other-projects">
+        <h3 class="other-projects-title">Other Work</h3>
+        <div class="projects-list">
+
+            {% for project in other_projects %}
+            <button type="button" class="project-row" data-project-target="project-{{ project.id }}"
+                aria-haspopup="dialog" aria-controls="project-{{ project.id }}">
+                <span class="project-row-icon">
+                    <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                </span>
+                <span class="project-row-content">
+                    <span class="project-row-title">
+                        {{ project.title }}
+                    </span>
+                    <span class="project-row-type">
+                        {{ project.type }}
+                    </span>
+
+                    {% if project.scope %}
+                    <span class="project-scope">
+                        {{ project.scope }}
+                    </span>
+                    {% endif %}
+
+                </span>
+                <span class="project-row-category">
+                    {{ project_category(project) }}
+
+                    {% if project.confidential %}
+                    <span class="project-visibility">
+                        <i class="bi bi-lock" aria-hidden="true"></i>
+                        Confidential
+                    </span>
+                    {% endif %}
+                </span>
+                <i class="bi bi-arrow-up-right project-arrow" aria-hidden="true"></i>
+            </button>
+            {% endfor %}
+
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Project Dialogs -->
+
+    {% for project in projects %}
+    {{ project_details(project) }}
+    {% endfor %}
+
+</section>

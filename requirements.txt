@@ -1,0 +1,7 @@
+Flask
+python-dotenv
+requests
+email-validator
+Flask-Limiter[redis]
+groq
+gunicorn

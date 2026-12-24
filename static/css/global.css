@@ -1,0 +1,197 @@
+/* ========================================
+   Global Layout Variables
+   ======================================== */
+:root {
+    --nav-height: 72px;
+    --color-border: color-mix(in srgb, var(--color-secondary) 30%, transparent);
+}
+
+
+/* ========================================
+   Global Reset
+   ======================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-regular);
+    font-size: 14px;
+    line-height: 1.7;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+/* ========================================
+   Typography
+   ======================================== */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+
+/* ========================================
+   Global Section Layout
+   ======================================== */
+main > section {
+    min-height: calc(100svh - var(--nav-height));
+    padding: 80px 8%;
+}
+
+
+/* ========================================
+   Global Section Headings
+   ======================================== */
+.section-header {
+    margin-bottom: 48px;
+}
+
+.section-label {
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    margin: 0 0 12px;
+}
+
+.section-title {
+    font-size: clamp(28px, 3vw, 42px);
+    margin: 0 0 16px;
+}
+
+.section-description {
+    color: var(--color-text);
+    opacity: 0.75;
+    margin: 0;
+}
+
+
+/* ========================================
+   Section Label — Typing Animation
+   ======================================== */
+
+.section-label {
+    width: fit-content;
+    white-space: nowrap;
+}
+
+.section-label.typing-pending {
+    clip-path: inset(0 100% 0 0);
+}
+
+.section-label.typing-active {
+    animation: label-typing 1s
+        steps(var(--label-length, 15), end) both;
+}
+
+@keyframes label-typing {
+
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .section-label.typing-pending,
+    .section-label.typing-active {
+        animation: none;
+        clip-path: none;
+    }
+
+}
+
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+@media (max-width: 768px) {
+    main>section {
+        padding: 60px 5%;
+    }
+}
+
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+::selection {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body {
+        transition: none;
+    }
+}
+
+/* ========================================
+   Global — Section Headings
+   ======================================== */
+
+.section-header {
+    margin-bottom: 48px;
+}
+
+.section-label {
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    margin: 0 0 12px;
+}
+
+.section-title {
+    font-size: clamp(28px, 3vw, 42px);
+    margin: 0 0 16px;
+}
+
+.section-description {
+    color: var(--color-text);
+    opacity: 0.75;
+    margin: 0;
+}
+
+
+main>section {
+    min-height: calc(100svh - var(--nav-height));
+    padding: 80px 8%;
+}
+
+@media (max-width: 768px) {
+    main>section {
+        padding: 60px 5%;
+    }
+}

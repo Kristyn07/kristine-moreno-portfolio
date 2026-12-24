@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Kristine Verna Moreno | Software Engineer{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <meta name="description"
+        content="Kristine Verna Moreno is a Software Engineer with experience in enterprise application development, Python, Odoo ERP, and system analysis. Explore her professional experience, technical skills, and projects.">
+    <meta name="author" content="Kristine Verna Moreno">
+
+    {% if config.DEBUG %}
+    <meta name="robots" content="noindex, nofollow">
+    {% endif %}
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TYN">
+    <meta property="og:title" content="Kristine Verna Moreno | Software Engineer">
+    <meta property="og:description" content="Explore Kristine's professional experience, technical skills, projects, and AI-powered portfolio.">
+    <meta property="og:locale" content="en_PH">
+    <meta property="og:image" content="{{ url_for('static', filename='images/og-image.png', _external=True) }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kristine Verna Moreno | Software Engineer">
+
+    <!-- Resource Connections -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <!-- Cloudflare Turnstile -->
+    <script id="turnstile-script" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        defer> </script>
+</head>
+
+<body>
+    <header>
+        {% include "partials/navbar.html" %}
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        {% block footer %}{% endblock %}
+    </footer>
+
+
+    <!-- AI Portfolio Assistant -->
+    {% if config.CHATBOT_ENABLED %}
+    {% include "partials/chatbot.html" %}
+    {% endif %}
+
+    <!-- Application Scripts -->
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+[
+    {
+        "id": "rescue-blue",
+        "title": "Rescue.BLUE",
+        "category": "Academic / Thesis Project",
+        "type": "Mobile Game Development",
+        "year": "2023",
+        "featured": true,
+        "confidential": false,
+        "achievement": "Best Thesis",
+        "project_team": "Group Project",
+        "description": "An award-winning 2D educational mobile game designed to promote disaster preparedness and response through interactive adventure and puzzle-based gameplay.",
+        "overview": "Rescue.BLUE is a 2D single-player Android game collaboratively developed using Unity and C# as our Computer Science thesis project. Designed for college students enrolled in NSTP-CWTS, the game incorporates disaster risk management principles through educational scenarios, interactive challenges, and problem-solving activities. The project received the Best Thesis Award.",
+        "technologies": [
+            "C#",
+            "Unity",
+            "Android"
+        ],
+        "contributions": [
+            "Collaborated with a team throughout the development of the mobile game.",
+            "Implemented gameplay mechanics and interactive features using C# and Unity.",
+            "Contributed to application testing, debugging, and refinement."
+        ],
+        "images": [
+            {
+                "src": "projects/rescue-blue/MainMenu.jpg",
+                "alt": "Main Menu"
+            },
+            {
+                "src": "projects/rescue-blue/OverWorld.jpg",
+                "alt": "Adventure Gameplay"
+            },
+            {
+                "src": "projects/rescue-blue/Stage.jpg",
+                "alt": "Stage Selection and Progression"
+            },
+            {
+                "src": "projects/rescue-blue/Character.jpg",
+                "alt": "Character Customization"
+            },
+            {
+                "src": "projects/rescue-blue/MN1.jpg",
+                "alt": "First Aid Kit Puzzle"
+            },
+            {
+                "src": "projects/rescue-blue/MN2.jpg",
+                "alt": "Bandaging Simulation"
+            },
+            {
+                "src": "projects/rescue-blue/MN3.jpg",
+                "alt": "Fire Extinguisher Simulation"
+            },
+            {
+                "src": "projects/rescue-blue/MN4.jpg",
+                "alt": "Fire Classification Puzzle"
+            },
+            {
+                "src": "projects/rescue-blue/MN5.jpg",
+                "alt": "Earthquake Response Simulation"
+            }
+        ],
+        "links": []
+    },
+    {
+        "id": "odoo-erp",
+        "title": "Odoo ERP Solutions",
+        "category": "Professional Projects",
+        "scope": "Multiple Projects",
+        "type": "Enterprise Application Development and Implementation",
+        "year": "2025 – 2026",
+        "featured": false,
+        "confidential": true,
+        "description": "Development, customization, and implementation of enterprise applications across multiple business projects.",
+        "overview": "Contributed to multiple enterprise projects involving Odoo ERP development, application customization, and system implementation to support business requirements and operational processes.",
+        "technologies": [
+            "Python",
+            "JavaScript",
+            "XML",
+            "Odoo ERP",
+            "PostgreSQL"
+        ],
+        "contributions": [
+            "Developed and customized Odoo ERP application modules.",
+            "Translated business requirements into functional system enhancements.",
+            "Customized application views and user interfaces.",
+            "Queried relational data using PostgreSQL.",
+            "Performed application testing, debugging, and troubleshooting.",
+            "Supported enterprise system implementation."
+        ],
+        "images": [],
+        "links": []
+    },
+    {
+        "id": "anaplan-models",
+        "title": "Anaplan Solutions",
+        "category": "Professional Projects",
+        "scope": "Multiple Projects",
+        "type": "Financial Planning and Model Development",
+        "year": "2025 – 2026",
+        "featured": false,
+        "confidential": true,
+        "description": "Development, configuration, and implementation of financial planning models across multiple enterprise projects.",
+        "overview": "Contributed to multiple enterprise financial planning projects through Anaplan model building, configuration, validation, and implementation to support business requirements and financial operations.",
+        "technologies": [
+            "Anaplan",
+            "Model Building",
+            "System Analysis"
+        ],
+        "contributions": [
+            "Developed and configured Anaplan financial planning models.",
+            "Translated business requirements into model functionality.",
+            "Supported model implementation and enhancements.",
+            "Performed model validation and troubleshooting."
+        ],
+        "images": [],
+        "links": []
+    }
+]
