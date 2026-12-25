@@ -31,9 +31,11 @@ career opportunities in software engineering.
 | Frontend | HTML5, CSS3, JavaScript, Bootstrap Icons |
 | Backend | Python, Flask, Jinja2 |
 | AI Integration | Groq API, LLM, Prompt Engineering |
-| Data | JSON |
+| Data Storage | JSON, Upstash Redis |
 | Security | Cloudflare Turnstile, Flask-Limiter |
-| Services | SMTP, Redis |
+| Email Integration | Gmail SMTP |
+| Cloud Hosting | Vercel |
+| Version Control & CI/CD | Git, GitHub, Vercel |
 
 ## Project Highlights
 
@@ -47,7 +49,7 @@ career opportunities in software engineering.
 
 ## Live Website
 
-Coming soon.
+[Visit TYN — Personal Developer Portfolio](https://kristine-moreno-portfolio.vercel.app)
 
 ## Author
 
