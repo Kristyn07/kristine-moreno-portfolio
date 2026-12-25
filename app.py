@@ -5,6 +5,7 @@ import ssl
 import requests
 import time
 
+from werkzeug.middleware.proxy_fix import ProxyFix
 from datetime import date
 from pathlib import Path
 from email.message import EmailMessage
@@ -55,6 +56,13 @@ if APP_ENV not in ("development", "production"):
     raise RuntimeError("Invalid application environment.")
 
 IS_PRODUCTION = APP_ENV == "production"
+
+if IS_PRODUCTION and os.getenv("VERCEL") == "1":
+    app.wsgi_app = ProxyFix(
+        app.wsgi_app,
+        x_for=1,
+        x_proto=1
+    )
 
 app.config.from_mapping(
 
